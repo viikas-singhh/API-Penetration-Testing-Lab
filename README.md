@@ -1,4 +1,3 @@
-# API-Penetration-Testing-Lab
 # API Penetration Testing Lab
 
 ## Project Overview
