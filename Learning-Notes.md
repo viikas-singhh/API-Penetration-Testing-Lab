@@ -18,7 +18,7 @@ Used Account A's authorization token to request an order ID belonging to Account
 - **Impact:** Horizontal Privilege Escalation. An attacker can enumerate order IDs and view sensitive financial and order data of any user.
 
 **Evidence:**
-![BOLA Exploit](screenshots/01_BOLA_Order_IDOR.png)
+![BOLA Exploit](Screenshots/Screenshots/01_BOLA_Order_IDOR.png)
 
 **Remediation:** The API must verify that the authenticated user actually owns the requested `order_id` before returning the data.
 
@@ -38,8 +38,8 @@ Attempted to delete Account A's video using Account B's token by manipulating th
 - **Impact:** Vertical Privilege Escalation. A standard user can access administrative endpoints to delete resources, causing data loss.
 
 **Evidence:**
-![BFLA Hint](screenshots/02_BFLA_Admin_Hint_403.png)
-![BFLA Exploit](screenshots/03_BFLA_Admin_Bypass_200.png)
+![BFLA Hint](Screenshots/Screenshots/02_BFLA_Admin_Hint_403.png)
+![BFLA Exploit](Screenshots/Screenshots/03_BFLA_Admin_Bypass_200.png)
 
 **Remediation:** Implement strict Role-Based Access Control (RBAC) on all `/admin/` routes.
 
@@ -59,8 +59,8 @@ Discovered the active `/v2/` endpoint for OTP verification, which lacked the rat
 - **Impact:** Account Takeover. An attacker can brute-force the OTP and completely hijack any user account.
 
 **Evidence:**
-![Improper Assets](screenshots/04_improper_management.png)
-![OTP Brute Force](screenshots/05_OTP_Brute_Forced.png)
+![Improper Assets](Screenshots/Screenshots/04_improper_management.png)
+![OTP Brute Force](Screenshots/Screenshots/05_OTP_Brute_Forced.png)
 
 **Remediation:** Deprecate and decommission all non-production and older API versions. Implement rate-limiting on all authentication endpoints.
 
@@ -80,8 +80,8 @@ Injected a negative value into the `price` parameter during product creation.
 - **Impact:** Financial Loss. An attacker can arbitrarily add funds to their account, causing direct financial damage to the business.
 
 **Evidence:**
-![Mass Assignment](screenshots/06_-1000_item.png)
-![Balance Increased](screenshots/07_balance_add.png)
+![Mass Assignment](Screenshots/Screenshots/06_-1000_item.png)
+![Balance Increased](Screenshots/Screenshots/07_balance_add.png)
 
 **Remediation:** Implement a strict allow-list of parameters that users can modify. Ensure server-side validation rejects negative values for price.
 
@@ -101,8 +101,8 @@ Intercepted the "Contact Mechanic" request and modified the `mechanic_api` URL p
 - **Impact:** An attacker can use the vulnerable server as a proxy to scan internal networks, bypass firewalls, and access restricted internal services.
 
 **Evidence:**
-![In-Band SSRF](screenshots/08_in-band_ssrf.png)
-![Webhook SSRF](screenshots/09_webhook_ssrf.png)
+![In-Band SSRF](Screenshots/Screenshots/08_in-band_ssrf.png)
+![Webhook SSRF](Screenshots/Screenshots/09_webhook_ssrf.png)
 
 **Remediation:** Implement a strict allowlist for external URLs. Block requests to private IP ranges (e.g., 127.0.0.1, 169.254.169.254) and enforce URL schema validation.
 
@@ -122,7 +122,7 @@ Injected MongoDB operators into the coupon validation endpoint.
 - **Impact:** Authentication bypass and logic manipulation. An attacker can bypass coupon validation, access hidden discounts, or potentially dump database records.
 
 **Evidence:**
-![NoSQL Injection](screenshots/10_nosql_burp.png)
+![NoSQL Injection](Screenshots/Screenshots/10_nosql_burp.png)
 
 **Remediation:** Sanitize user input to strip out query operators (like `$`, `{`, `}`). Use an Object-Document Mapper (ODM) that safely handles user input.
 
