@@ -1,41 +1,31 @@
 # API Penetration Testing Lab
 
-## Project Overview
+## 📌 Project Overview
+This project documents my hands-on API security testing and practical exploitation within a controlled home lab environment. 
 
-This project documents my hands-on API security testing and practical learning through the API Penetration Testing course by APIsec University.
+The objective is to demonstrate my ability to identify, exploit, and document API vulnerabilities based on the OWASP API Security Top 10, using the methodologies learned in the APIsec University API Penetration Testing course.
 
-The objective is to understand API vulnerabilities, security testing methodologies, vulnerability impact, and remediation techniques.
+## 🛠️ Lab Environment & Tools
+- **Target Application:** OWASP crAPI (Locally hosted via Docker at `http://127.0.0.1:8888`)
+- **Mail Server:** MailHog (Local SMTP for intercepting emails)
+- **Interception Tools:** Burp Suite Professional, mitmproxy
+- **Fuzzing & Exploitation:** Postman, WFuzz, JWT Toolkit, Arjun
+- **OS:** Kali Linux
 
-## Lab Environments
+## 🎯 Vulnerabilities Exploited
+During this lab, I successfully identified and exploited the following critical API vulnerabilities:
 
-- [OWASP crAPI](http://crapi.apisec.ai/login)
-- [vAPI](http://vapi.apisec.ai/)
+1. **Broken Object Level Authorization (BOLA)** - Accessed other users' order details.
+2. **Broken Function Level Authorization (BFLA)** - Bypassed access controls to access an admin endpoint and delete a video.
+3. **Improper Assets Management** - Discovered a legacy `/v2/` API endpoint and exploited it to brute-force an OTP for Account Takeover.
+4. **Mass Assignment (Business Logic)** - Injected negative price values to create a product, resulting in unauthorized financial credit.
+5. **Server-Side Request Forgery (SSRF)** - Manipulated URL parameters to perform In-Band SSRF against a webhook and internal localhost.
+6. **NoSQL Injection** - Bypassed coupon validation using MongoDB query operators.
 
-## Tools Used
+## 📂 Repository Structure
+- 📄 **README.md** - Project overview and summary (You are here).
+- 📁 **screenshots/** - Contains Proof of Concept (PoC) screenshots for all exploited vulnerabilities (Redacted for security).
+- 📄 **Learning-Notes.md** - Detailed technical documentation, observations, impacts, and remediation steps for each vulnerability.
 
-- Burp Suite
-- Postman
-- Kali Linux
-
-## Security Frameworks
-
-- OWASP API Security Top 10
-- MITRE CWE
-- CVSS
-
-## Learning Resources
-
-- [APIsec University](https://university.apisec.ai/)
-- [OWASP API Security Project](https://owasp.org/www-project-api-security/)
-
-## Learning Documentation
-
-- [Learning Notes](Learning-Notes.md)
-
-## Project Status
-
-In Progress
-
-## Disclaimer
-
-All security testing is performed within authorized, intentionally vulnerable training environments for educational purposes.
+## ⚠️ Disclaimer
+All security testing was performed within authorized, intentionally vulnerable training environments (local Docker instances) for educational and portfolio purposes only. No production systems were harmed. Passwords, active tokens, and PII have been redacted from all public documentation.
